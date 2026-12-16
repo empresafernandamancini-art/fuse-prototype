@@ -1,4 +1,4 @@
-﻿// FUSE - Protótipo de Alta Fidelidade (Lógica Expandida)
+// FUSE - Protótipo de Alta Fidelidade (Lógica Expandida)
 
 // Banco de Dados de Conteúdo do FUSE (Simulado)
 const workoutsDB = [
@@ -629,13 +629,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Inicia cronômetro do Splash de 3 segundos
-    setTimeout(() => {
-        const splash = document.getElementById("splash-screen");
-        if (splash && splash.classList.contains("active")) {
-            skipSplash();
-        }
-    }, 2500);
+    const hasCaktoUrlParam = urlParams.has("cakto_email") || urlParams.has("email");
+    if (!hasCaktoUrlParam && !(userState.hasLoggedIn || userState.anamneseConcluida)) {
+        skipSplash();
+    } else {
+        setTimeout(() => {
+            const splash = document.getElementById("splash-screen");
+            if (splash && splash.classList.contains("active")) {
+                skipSplash();
+            }
+        }, 900);
+    }
 });
 
 async function skipSplash() {
@@ -776,6 +780,22 @@ function populateDudaWelcomeMessage() {
 // 2. TELA DE AUTENTICAÇÃO (LOGIN & REGISTRO)
 let authMode = "login"; // login, register
 
+function togglePasswordVisibility(inputId, btnEl) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+
+    if (btnEl) {
+        const openIcon = btnEl.querySelector(".eye-icon-open");
+        const closedIcon = btnEl.querySelector(".eye-icon-closed");
+        if (openIcon && closedIcon) {
+            openIcon.style.display = isHidden ? "none" : "block";
+            closedIcon.style.display = isHidden ? "block" : "none";
+        }
+    }
+}
+
 function toggleAuthMode() {
     const loginWrapper = document.getElementById("login-form-wrapper");
     const registerWrapper = document.getElementById("register-form-wrapper");
@@ -796,6 +816,7 @@ function toggleAuthMode() {
         document.getElementById("first-access-pass").value = "";
         
         titleText.innerText = "Ative sua conta premium do FUSE";
+        titleText.style.display = "block";
         btnToggle.innerText = "Fazer login";
         descToggle.innerText = "Já possui uma senha?";
     } else {
@@ -803,6 +824,7 @@ function toggleAuthMode() {
         loginWrapper.style.display = "block";
         registerWrapper.style.display = "none";
         titleText.innerText = "Faça login para continuar sua jornada";
+        titleText.style.display = "none";
         btnToggle.innerText = "Ativar conta";
         descToggle.innerText = "Primeiro acesso?";
     }
@@ -4797,6 +4819,7 @@ function skipOnboardingToLogin() {
     loginWrapper.style.display = "block";
     registerWrapper.style.display = "none";
     titleText.innerText = "Faça login para continuar sua jornada";
+    titleText.style.display = "none";
     btnToggle.innerText = "Ativar conta";
     descToggle.innerText = "Primeiro acesso?";
 }

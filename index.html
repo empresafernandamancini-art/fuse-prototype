@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -11,43 +11,70 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261005a">
+    <link rel="stylesheet" href="style.css?v=20261215a">
 </head>
 <body>
 
     <!-- STAGE 1: SPLASH SCREEN -->
     <div class="splash-container active" id="splash-screen">
-        <div class="splash-logo-box">
-            <span class="splash-logo-tag">Plataforma Feminina</span>
-            <h1 class="splash-logo">FUSE</h1>
-            <p class="splash-slogan">Pequenas ações diárias, grandes transformações.</p>
+        <div class="auth-clouds-bg" aria-hidden="true">
+            <span class="cloud-puff cloud-top-1"></span>
+            <span class="cloud-puff cloud-top-2"></span>
+            <span class="cloud-puff cloud-top-3"></span>
+            <span class="cloud-puff cloud-bottom-1"></span>
+            <span class="cloud-puff cloud-bottom-2"></span>
         </div>
-        <button class="btn-splash-skip" onclick="skipSplash()">Pular Splash ➔</button>
+        <div class="splash-logo-box">
+            <img src="assets/img/fuse-logo-pink.png" alt="FUSE" class="splash-logo-img">
+        </div>
     </div>
 
     <!-- STAGE 2: AUTH SCREEN (LOGIN & CADASTRO) -->
     <div class="auth-container" id="auth-screen">
+        <div class="auth-clouds-bg" aria-hidden="true">
+            <span class="cloud-puff cloud-top-1"></span>
+            <span class="cloud-puff cloud-top-2"></span>
+            <span class="cloud-puff cloud-top-3"></span>
+            <span class="cloud-puff cloud-bottom-1"></span>
+            <span class="cloud-puff cloud-bottom-2"></span>
+        </div>
         <div class="auth-card">
-            <h2 class="auth-logo">FUSE</h2>
-            <p class="auth-subtitle" id="auth-subtitle-text">Faça login para continuar sua jornada</p>
+            <div class="auth-logo-wrap">
+                <img src="assets/img/fuse-logo-pink.png" alt="FUSE" class="auth-logo-img">
+            </div>
+            <p class="auth-subtitle" id="auth-subtitle-text" style="display: none;">Faça login para continuar sua jornada</p>
             
             <!-- Login Form -->
             <div id="login-form-wrapper">
                 <div class="input-group">
-                    <label for="login-email">E-mail</label>
-                    <input type="email" id="login-email" placeholder="nome@exemplo.com" value="">
+                    <label for="login-email">E-MAIL</label>
+                    <input type="email" id="login-email" placeholder="nome@exemplo.com" autocomplete="email" value="">
                 </div>
                 <div class="input-group">
-                    <label for="login-pass">Senha</label>
-                    <input type="password" id="login-pass" placeholder="Sua senha" value="">
+                    <label for="login-pass">SENHA</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="login-pass" placeholder="Sua senha" autocomplete="current-password" value="">
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-pass', this)" aria-label="Mostrar ou ocultar senha">
+                            <svg class="eye-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg class="eye-icon-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                                <line x1="2" y1="2" x2="22" y2="22"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
                 <div class="auth-options-row">
                     <label class="checkbox-container">
                         <input type="checkbox" checked id="login-keep">
                         <span class="checkmark"></span>
-                        Manter conectado
+                        <span>Manter conectado</span>
                     </label>
-                    <a href="#" class="auth-link" onclick="alert('Instruções de recuperação enviadas para o e-mail.')">Esqueci minha senha</a>
+                    <a href="#" class="auth-link" onclick="alert('Instruções de recuperação enviadas para o e-mail.'); return false;">Esqueci minha senha</a>
                 </div>
                 <button class="btn-auth-primary" onclick="handleAuth(true)">Entrar</button>
             </div>
@@ -57,8 +84,8 @@
                 <!-- Passo 1: Verificar e-mail da compra -->
                 <div id="first-access-step-1">
                     <div class="input-group">
-                        <label for="first-access-email">E-mail da compra</label>
-                        <input type="email" id="first-access-email" placeholder="O e-mail usado no checkout">
+                        <label for="first-access-email">E-MAIL DA COMPRA</label>
+                        <input type="email" id="first-access-email" placeholder="O e-mail usado no checkout" autocomplete="email">
                     </div>
                     <button class="btn-auth-primary" id="btn-verify-purchase" onclick="verifyFirstAccessEmail()">Verificar Assinatura</button>
                 </div>
@@ -66,22 +93,35 @@
                 <!-- Passo 2: Criar Senha (escondido inicialmente) -->
                 <div id="first-access-step-2" style="display: none;">
                     <div class="input-group">
-                        <label for="first-access-name">Nome Completo</label>
+                        <label for="first-access-name">NOME COMPLETO</label>
                         <input type="text" id="first-access-name" placeholder="Como deseja ser chamada?">
                     </div>
                     <div class="input-group">
-                        <label for="first-access-pass">Crie sua Senha</label>
-                        <input type="password" id="first-access-pass" placeholder="Senha para seus próximos acessos">
+                        <label for="first-access-pass">CRIE SUA SENHA</label>
+                        <div class="password-input-wrap">
+                            <input type="password" id="first-access-pass" placeholder="Senha para seus próximos acessos" autocomplete="new-password">
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('first-access-pass', this)" aria-label="Mostrar ou ocultar senha">
+                                <svg class="eye-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg class="eye-icon-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                                    <line x1="2" y1="2" x2="22" y2="22"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                     <button class="btn-auth-primary" id="btn-create-password" onclick="createFirstAccessPassword()">Criar Senha e Acessar</button>
                 </div>
             </div>
 
-            <p class="auth-toggle-text" style="margin-top: 16px;">
+            <p class="auth-toggle-text">
                 <span id="auth-toggle-desc">Primeiro acesso?</span>
-                <a href="#" class="auth-link-toggle" id="auth-toggle-btn" onclick="toggleAuthMode()">Ativar conta</a>
+                <a href="#" class="auth-link-toggle" id="auth-toggle-btn" onclick="toggleAuthMode(); return false;">Ativar conta</a>
             </p>
-
             <!-- DEV TOOLS: SIMULADOR CAKTO -->
             <div class="dev-tools-box" style="display: none; margin-top: 24px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 16px;">
                 <h4 style="font-size: 11px; font-weight: 700; color: var(--accent-rose); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px;">
@@ -1937,6 +1977,6 @@
 
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="app.js?v=20261005a"></script>
+    <script src="app.js?v=20261215a"></script>
 </body>
 </html>
